@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibe Sync - Emotion & Mood Tracks</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="mood-happy">
+
+    <!-- Top Navigation Bar (Chrome Web Store Style) -->
+    <header class="cws-header">
+        <div class="cws-header-left">
+            <a href="/" class="cws-brand">
+                <svg class="cws-logo" viewBox="0 0 40 40" width="36" height="36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="vibeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#4F46E5"/>
+                            <stop offset="50%" stop-color="#7C3AED"/>
+                            <stop offset="100%" stop-color="#06B6D4"/>
+                        </linearGradient>
+                        <linearGradient id="barGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#FFFFFF"/>
+                            <stop offset="100%" stop-color="#E0E7FF"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="40" height="40" rx="11" fill="url(#vibeGrad)"/>
+                    <rect x="7.5" y="16" width="3.5" height="8" rx="1.75" fill="url(#barGrad)"/>
+                    <rect x="13.5" y="10" width="3.5" height="20" rx="1.75" fill="url(#barGrad)"/>
+                    <rect x="19.5" y="6" width="3.5" height="28" rx="1.75" fill="url(#barGrad)"/>
+                    <rect x="25.5" y="12" width="3.5" height="16" rx="1.75" fill="url(#barGrad)"/>
+                    <rect x="31.5" y="17" width="3.5" height="6" rx="1.75" fill="url(#barGrad)"/>
+                </svg>
+                <span class="cws-title-main">vibe</span>
+                <span class="cws-title-sub">sync</span>
+            </a>
+        </div>
+
+        <div class="cws-header-center">
+            <div class="cws-search-bar">
+                <svg class="search-icon" viewBox="0 0 24 24" width="20" height="20">
+                    <path fill="#5f6368" d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+                </svg>
+                <input type="text"
+                    id="searchMood"
+                    placeholder="Search music, moods, vibes (e.g. happy, motivated, chill)...">
+                <button class="voice-search-icon" id="voiceBtn" onclick="startVoice()" title="Search with voice">
+                    <svg viewBox="0 0 24 24" width="20" height="20">
+                        <path fill="#4285F4" d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/>
+                        <path fill="#34A853" d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="cws-header-right">
+            <div class="lang-select-wrapper">
+                <span class="lang-icon">🌐</span>
+                <select id="languageSelect" onchange="onLanguageChanged()">
+                    <option value="">All Languages</option>
+                    <option value="english">English</option>
+                    <option value="hindi">Hindi</option>
+                    <option value="kannada">Kannada</option>
+                    <option value="tamil">Tamil</option>
+                    <option value="telugu">Telugu</option>
+                </select>
+            </div>
+            <div class="user-avatar" id="userProfileBtn" onclick="openLoginModal()" title="Sign In / Account">
+                <span id="userAvatarText">M</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container Layout -->
+    <div class="cws-layout">
+
+        <!-- Left Sidebar Navigation -->
+        <aside class="cws-sidebar">
+            <div class="sidebar-section-title">CATEGORIES</div>
+            <nav class="sidebar-nav">
+                <button class="nav-item active" data-mood="happy" onclick="showMood('happy')">
+                    <span class="nav-icon">😊</span>
+                    <span class="nav-label">Happy</span>
+                    <span class="nav-badge">Top</span>
+                </button>
+                <button class="nav-item" data-mood="calm" onclick="showMood('calm')">
+                    <span class="nav-icon">😌</span>
+                    <span class="nav-label">Calm & Chill</span>
+                </button>
+                <button class="nav-item" data-mood="motivated" onclick="showMood('motivated')">
+                    <span class="nav-icon">🔥</span>
+                    <span class="nav-label">Motivated</span>
+                    <span class="nav-badge hot">Hot</span>
+                </button>
+                <button class="nav-item" data-mood="love" onclick="showMood('love')">
+                    <span class="nav-icon">❤️</span>
+                    <span class="nav-label">Romance & Love</span>
+                </button>
+                <button class="nav-item" data-mood="excited" onclick="showMood('excited')">
+                    <span class="nav-icon">🤩</span>
+                    <span class="nav-label">Excited & Party</span>
+                </button>
+                <button class="nav-item" data-mood="sad" onclick="showMood('sad')">
+                    <span class="nav-icon">😢</span>
+                    <span class="nav-label">Sad & Melancholy</span>
+                </button>
+                <button class="nav-item" data-mood="stress" onclick="showMood('stress')">
+                    <span class="nav-icon">😓</span>
+                    <span class="nav-label">Stress Relief</span>
+                </button>
+                <button class="nav-item" data-mood="angry" onclick="showMood('angry')">
+                    <span class="nav-icon">😡</span>
+                    <span class="nav-label">Energetic & Angry</span>
+                </button>
+                <button class="nav-item" data-mood="lonely" onclick="showMood('lonely')">
+                    <span class="nav-icon">🥺</span>
+                    <span class="nav-label">Solitude & Lonely</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-divider"></div>
+
+            <div class="sidebar-section-title">COLLECTIONS</div>
+            <div class="sidebar-collections">
+                <div class="collection-pill" onclick="searchForVibe('bollywood hits')">✨ Bollywood Beats</div>
+                <div class="collection-pill" onclick="searchForVibe('lofi chill beats')">☕ Lo-Fi Study Room</div>
+                <div class="collection-pill" onclick="searchForVibe('workout gym anthem')">⚡ Gym Energizers</div>
+                <div class="collection-pill" onclick="searchForVibe('deep focus instrumental')">🎧 Deep Focus</div>
+            </div>
+
+            <div class="sidebar-footer">
+                <p>Vibe Sync</p>
+            </div>
+        </aside>
+
+        <!-- Main Store Content Area -->
+        <main class="cws-main">
+
+            <!-- Hero Banner (Featured Collection) -->
+            <section class="cws-hero-banner" id="heroBanner">
+                <div class="hero-content">
+                    <span class="hero-tag">FEATURED COLLECTION • EDITOR'S PICK</span>
+                    <h1 class="hero-title" id="heroTitle">Happy Mood Radio</h1>
+                    <p class="hero-desc" id="heroDesc">Brighten your day with hand-curated cheerful anthems and uplifting expressions.</p>
+                    <div class="hero-actions">
+                        <button class="cws-btn-primary" onclick="playCurrentFirstSong()">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                                <path d="M8 5v14l11-7z"/>
+                            </svg>
+                            <span>Listen to Featured Track</span>
+                        </button>
+                        <button class="cws-btn-secondary" onclick="refreshSongs()">
+                            <span>Shuffle Recommendations</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="hero-badge-art">
+                    <div class="hero-emoji-circle" id="heroEmoji">😊</div>
+                </div>
+            </section>
+
+            <!-- Embedded Video Player Card (Hidden until played) -->
+            <section id="playerCard" class="cws-player-card hidden">
+                <div class="player-card-header">
+                    <div class="now-playing-meta">
+                        <span class="cws-chip-live">LIVE PLAYER</span>
+                        <h3 id="playerTrackTitle">Track Title</h3>
+                    </div>
+                    <button class="btn-close-modal" onclick="closePlayer()" title="Close Player">
+                        <svg viewBox="0 0 24 24" width="20" height="20">
+                            <path fill="#5f6368" d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="player-iframe-container">
+                    <iframe id="videoIframe" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+            </section>
+
+            <!-- Songs Grid Section -->
+            <section class="cws-section">
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-title" id="songsSectionTitle">Top Extensions for Happy Mood</h2>
+                        <p class="section-subtitle">Recommended music extensions verified by users</p>
+                    </div>
+                    <button class="cws-btn-text" onclick="refreshSongs()">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                            <path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/>
+                        </svg>
+                        <span>Refresh Tracks</span>
+                    </button>
+                </div>
+
+                <div class="store-grid" id="songsGrid">
+                    <!-- Song Cards injected dynamically -->
+                </div>
+            </section>
+
+            <!-- Reviews & Soul Quotes Section (Chrome Store Review Style) -->
+            <section class="cws-section reviews-section">
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-title">Ratings & Soul Reviews</h2>
+                        <p class="section-subtitle">What listeners are feeling right now</p>
+                    </div>
+                    <div class="overall-rating-badge">
+                        <span class="rating-number">4.9</span>
+                        <div class="rating-stars">★★★★★</div>
+                        <span class="rating-count">(34,210 ratings)</span>
+                    </div>
+                </div>
+
+                <div class="reviews-grid" id="quotesGrid">
+                    <!-- Quotes formatted as user reviews injected dynamically -->
+                </div>
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- Hidden input for backward compatibility with existing voice/search triggers -->
+    <input type="hidden" id="languageInput" value="">
+
+    <!-- Profile Dropdown (when signed in) -->
+    <div id="profileDropdown" class="profile-dropdown-card hidden">
+        <div class="dropdown-header">
+            <div class="dropdown-avatar" id="dropdownAvatar">M</div>
+            <div class="dropdown-user-info">
+                <div class="dropdown-name" id="dropdownUserName">Guest Listener</div>
+                <div class="dropdown-email" id="dropdownUserEmail">guest@vibesync.com</div>
+            </div>
+        </div>
+        <div class="dropdown-divider"></div>
+        <div class="dropdown-actions">
+            <button class="dropdown-item" onclick="openLoginModal()">
+                <span>🔄</span> Switch Account
+            </button>
+            <button class="dropdown-item logout" onclick="handleLogout()">
+                <span>🚪</span> Sign Out
+            </button>
+        </div>
+    </div>
+
+    <!-- Login Modal (Google / Chrome Web Store Design) -->
+    <div id="loginModal" class="cws-modal-backdrop hidden" onclick="handleBackdropClick(event)">
+        <div class="cws-login-card" onclick="event.stopPropagation()">
+            <button class="btn-close-modal-top" onclick="closeLoginModal()" title="Close">
+                <svg viewBox="0 0 24 24" width="20" height="20">
+                    <path fill="#5f6368" d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+                </svg>
+            </button>
+
+            <div class="login-header">
+                <div class="login-logo-wrap">
+                    <svg viewBox="0 0 40 40" width="44" height="44" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="vibeGradLg" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#4F46E5"/>
+                                <stop offset="50%" stop-color="#7C3AED"/>
+                                <stop offset="100%" stop-color="#06B6D4"/>
+                            </linearGradient>
+                            <linearGradient id="barGradLg" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#FFFFFF"/>
+                                <stop offset="100%" stop-color="#E0E7FF"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="40" height="40" rx="11" fill="url(#vibeGradLg)"/>
+                        <rect x="7.5" y="16" width="3.5" height="8" rx="1.75" fill="url(#barGradLg)"/>
+                        <rect x="13.5" y="10" width="3.5" height="20" rx="1.75" fill="url(#barGradLg)"/>
+                        <rect x="19.5" y="6" width="3.5" height="28" rx="1.75" fill="url(#barGradLg)"/>
+                        <rect x="25.5" y="12" width="3.5" height="16" rx="1.75" fill="url(#barGradLg)"/>
+                        <rect x="31.5" y="17" width="3.5" height="6" rx="1.75" fill="url(#barGradLg)"/>
+                    </svg>
+                </div>
+                <h2 class="login-title">Sign in to Vibe Sync</h2>
+                <p class="login-subtitle">Sync your mood playlists, favorite music, and daily quotes</p>
+            </div>
+
+            <!-- Google One-Tap Quick Sign-In -->
+            <button class="btn-google-signin" onclick="mockGoogleSignIn()">
+                <svg viewBox="0 0 24 24" width="20" height="20">
+                    <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                    <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                    <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+                    <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+                </svg>
+                <span>Continue with Google</span>
+            </button>
+
+            <div class="login-divider">
+                <span>or use your email</span>
+            </div>
+
+            <!-- Email & Password Form -->
+            <form id="loginForm" onsubmit="handleLoginSubmit(event)">
+                <div class="cws-input-field">
+                    <input type="text" id="loginName" placeholder="Your Name or Nickname (optional)">
+                </div>
+                <div class="cws-input-field">
+                    <input type="email" id="loginEmail" required placeholder="Email address">
+                </div>
+                <div class="cws-input-field">
+                    <input type="password" id="loginPassword" required placeholder="Password">
+                </div>
+
+                <div class="login-options-row">
+                    <label class="remember-label">
+                        <input type="checkbox" id="rememberMe" checked>
+                        <span>Stay signed in</span>
+                    </label>
+                    <a href="#" class="forgot-link" onclick="alert('Password reset link sent to your email!'); return false;">Forgot password?</a>
+                </div>
+
+                <button type="submit" class="btn-submit-login">
+                    <span>Sign In</span>
+                </button>
+            </form>
+
+            <div class="login-footer">
+                <p>New to Vibe Sync? <a href="#" onclick="mockCreateAccount(); return false;">Create account</a></p>
+                <div class="guest-mode-link">
+                    <a href="#" onclick="continueAsGuest(); return false;">Continue as Guest</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
